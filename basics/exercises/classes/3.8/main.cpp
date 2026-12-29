@@ -19,3 +19,5 @@ int main()
 
     return 0;
 }
+
+// Compilation: g++ main.cpp IntArray2.cpp -Iinclude -o main
