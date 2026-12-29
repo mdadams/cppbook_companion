@@ -6,13 +6,15 @@ set(CMAKE_CXX_STANDARD 17)
 
 option(ENABLE_COVERAGE "Enable code coverage" OFF)
 
+set(INCLUDES "include")
+
 add_executable(${PROJECT_NAME} main.cpp)
-target_include_directories(${PROJECT_NAME} PUBLIC .)
+target_include_directories(${PROJECT_NAME} PUBLIC ${INCLUDES})
 
 find_package(GTest REQUIRED)
 include(GoogleTest)
 add_executable(StackTests tests/test.cpp)
-target_include_directories(StackTests PUBLIC .)
+target_include_directories(StackTests PUBLIC ${INCLUDES})
 target_link_libraries(StackTests PRIVATE GTest::gtest_main)
 gtest_discover_tests(StackTests)
 
